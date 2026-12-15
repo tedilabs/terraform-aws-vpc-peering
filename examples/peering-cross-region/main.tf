@@ -4,7 +4,7 @@ provider "aws" {
 
 module "vpc_one" {
   source  = "tedilabs/network/aws//modules/vpc"
-  version = "~> 1.2.0"
+  version = "~> 1.6.0"
 
   name = "one"
   ipv4_cidrs = [
@@ -22,7 +22,7 @@ module "vpc_one" {
 
 module "vpc_two" {
   source  = "tedilabs/network/aws//modules/vpc"
-  version = "~> 1.2.0"
+  version = "~> 1.6.0"
 
   region = "ap-northeast-2"
   name   = "two"

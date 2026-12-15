@@ -4,7 +4,7 @@ provider "aws" {
 
 module "vpc_use1" {
   source  = "tedilabs/network/aws//modules/vpc"
-  version = "~> 1.2.0"
+  version = "~> 1.6.0"
 
   region = "us-east-1"
 
@@ -24,7 +24,7 @@ module "vpc_use1" {
 
 module "vpc_apne2" {
   source  = "tedilabs/network/aws//modules/vpc"
-  version = "~> 1.2.0"
+  version = "~> 1.6.0"
 
   region = "ap-northeast-2"
 
