@@ -14,11 +14,11 @@ module "resource_group_requester" {
   source  = "tedilabs/misc/aws//modules/resource-group"
   version = "~> 0.13.0"
 
+  count = (var.resource_group.enabled && var.module_tags_enabled) ? 1 : 0
+
   providers = {
     aws = aws.requester
   }
-
-  count = (var.resource_group.enabled && var.module_tags_enabled) ? 1 : 0
 
   region = local.requester.region
 
@@ -45,10 +45,6 @@ module "resource_group_accepter" {
   source  = "tedilabs/misc/aws//modules/resource-group"
   version = "~> 0.13.0"
 
-  providers = {
-    aws = aws.accepter
-  }
-
   count = (alltrue([
     var.resource_group.enabled,
     var.module_tags_enabled,
@@ -57,6 +53,10 @@ module "resource_group_accepter" {
       local.requester.account != local.accepter.account,
     ])
   ]) ? 1 : 0)
+
+  providers = {
+    aws = aws.accepter
+  }
 
   region = local.accepter.region
 
