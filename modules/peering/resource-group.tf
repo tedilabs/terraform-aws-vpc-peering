@@ -12,7 +12,7 @@ locals {
 
 module "resource_group_requester" {
   source  = "tedilabs/misc/aws//modules/resource-group"
-  version = "~> 0.13.0"
+  version = "~> 0.14.0"
 
   count = (var.resource_group.enabled && var.module_tags_enabled) ? 1 : 0
 
@@ -43,7 +43,7 @@ module "resource_group_requester" {
 
 module "resource_group_accepter" {
   source  = "tedilabs/misc/aws//modules/resource-group"
-  version = "~> 0.13.0"
+  version = "~> 0.14.0"
 
   count = (alltrue([
     var.resource_group.enabled,
